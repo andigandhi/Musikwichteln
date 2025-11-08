@@ -1,9 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
 
+:root {
+    --brut-red: #e50914;
+    --brut-green: #00a86b;
+    --brut-yellow: #f9dc5c;
+    --brut-bg: #000055;
+    --brut-warm: #996600;
+    --brut-black: #000;
+}
+
 body {
-    background: #fffbf0;
+    background: var(--brut-bg);
     font-family: "Space Grotesk", sans-serif;
-    color: #111;
+    color: var(--brut-bg);
     margin: 0;
     padding: 0;
 }
@@ -24,11 +33,15 @@ header {
 
 h1 {
     font-size: 2.5rem;
-    text-transform: uppercase;
     font-weight: 800;
     letter-spacing: 1px;
-    text-shadow: 2px 2px 0 #ff3b3b;
-    margin-bottom: 0.5rem;
+    background: var(--brut-bg); /* Etiketten-Hintergrund */
+    color: var(--brut-warm);
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 4px solid var(--brut-warm);
+    box-shadow: 6px 6px 0 var(--brut-black); /* Geschenkpapier-Schatten */
+    text-transform: uppercase;
 }
 
 p {
@@ -60,6 +73,10 @@ input, textarea {
     transition: all 0.1s ease-in-out;
 }
 
+textarea {
+  resize: none;
+}
+
 input:focus, textarea:focus {
     background: #fff;
     transform: translate(-2px, -2px);
@@ -69,8 +86,8 @@ input:focus, textarea:focus {
 .btn-primary {
     margin-top: 1.5rem;
     padding: 1rem;
-    background: #ff3b3b;
-    color: #fff;
+    background: var(--brut-bg);
+    color: var(--brut-warm);
     font-weight: 700;
     text-transform: uppercase;
     border: 3px solid #000;
@@ -80,10 +97,10 @@ input:focus, textarea:focus {
 }
 
 .btn-primary:hover {
-    background: #000;
-    color: #fff;
+    background: var(--brut-warm);
+    color: var(--brut-bg);
     transform: translate(-3px, -3px);
-    box-shadow: 7px 7px 0 #ff3b3b;
+    box-shadow: 7px 7px 0 var(--brut-bg);
 }
 
 .preview {
