@@ -1,5 +1,5 @@
 <?php
-$dataFile = 'data.json';
+$dataFile = 'output-data/data.json';
 
 function detectEmbed($song) {
     if (strpos($song, 'open.spotify.com') !== false) {
