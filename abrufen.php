@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p><strong>Song:</strong> <?= renderSong($result['song']) ?></p>
             <?php if (!empty($result['message'])): ?>
             <br>
-                <p><strong>Nachricht:</strong><br><?= nl2br(htmlspecialchars($result['message'])) ?></p>
+                <p><strong>Nachricht:</strong><br><?= nl2br($result['message']) ?></p>
             <?php endif; ?>
             <?php if (!empty($result['embed'])): ?>
                 <br>

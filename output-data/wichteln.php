@@ -64,6 +64,7 @@ function sendWichtelMail($giver, $receiver) {
         </div>
         <br>
         <p>Vielen lieben Dank für die Teilnahme am Musikwichteln und ein schönes Weihnachtsfest!</p>
+        <p>p.s. Die komplette Playlist gibt's <a href='https://open.spotify.com/playlist/0x2PfRQZyalQH4mjywm7W9?si=oy1uqh8uTXOyCovjjxqekg'>hier</a>.</p>
     </div>
     </body>
     </html>
@@ -73,12 +74,12 @@ function sendWichtelMail($giver, $receiver) {
     $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
     $headers .= "From: Musikwichteln <andi@grasserisen.de>" . "\r\n";
 
-    //@mail($giver['email'], "sonnenbrandi Musikwichteln 2025", $htmlMail, $headers);
+    @mail($giver['email'], "sonnenbrandi Musikwichteln 2025", $htmlMail, $headers);
 }
 
 // E-Mail an alle Teilnehmer senden
 for ($i = 0; $i < count($givers); $i++) {
-    //sendWichtelMail($givers[$i], $receivers[$i]);
+    sendWichtelMail($givers[$i], $receivers[$i]);
 }
 
 $assignments = [];
