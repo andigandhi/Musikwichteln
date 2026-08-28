@@ -1,4 +1,4 @@
-# Musikwichteln 2025
+# Musikwichteln 2026
 
 This repository contains the source code of the yearly "Musikwichteln".
  - *index.php* contains the main page to submit songs

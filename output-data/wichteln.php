@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../email-style.php';
+
 $dataFile = 'data.json';
 if (!file_exists($dataFile)) {
     die("Keine Einträge vorhanden.");
@@ -39,27 +41,21 @@ for ($i = 0; $i < count($givers); $i++) {
 
 // E-Mail-Funktion
 function sendWichtelMail($giver, $receiver) {
+    global $EMAIL_CSS;
     $htmlMail = "
     <!DOCTYPE html>
     <html lang='de'>
     <head>
     <meta charset='UTF-8'>
-    <style>
-        :root { --brut-red: #e50914;--brut-green: #00a86b;--brut-yellow: #f9dc5c;--brut-bg: #000055;--brut-warm: #996600;--brut-black: #000;}
-        body {background: var(--brut-bg); font-family: \"Space Grotesk\", sans-serif; color: var(--brut-bg);margin: 0;padding: 0; }
-        .wrapper { max-width: 600px;margin: 3rem auto;padding: 2rem;border: 4px solid #000;background: #fff;box-shadow: 8px 8px 0 #000; }
-        h1 { font-size: 2.5rem;font-weight: 800;letter-spacing: 1px;background: var(--brut-bg);color: var(--brut-warm);display: inline-block;padding: 0.5rem 1rem;border: 4px solid var(--brut-warm);box-shadow: 6px 6px 0 var(--brut-black);text-transform: uppercase; }
-        p { font-weight: 500;font-size: 1.1rem;margin: 0; }
-        .song { margin-top: 1rem;border: 3px solid #000;padding: 0.5rem;background: #fff;box-shadow: 4px 4px 0 #000; }
-    </style>
+    <style>{$EMAIL_CSS}</style>
     </head>
     <body>
     <div class='wrapper'>
-        <h1>Dein Musikwichtel-Geschenk 2025</h1>
+        <h1>Dein Musikwichtel-Geschenk 2026</h1>
         <p>Servus,</p>
         <p>Hier ist dein zugeteiltes Wichtel-Geschenk:</p>
         <div class='song'>
-            <strong>Song:</strong> <a href={$receiver['song']}>{$receiver['song']}</a><br>
+            <strong>Song:</strong> <a href='{$receiver['song']}'>{$receiver['song']}</a><br>
             <strong>Nachricht:</strong> {$receiver['message']}
         </div>
         <br>
@@ -74,7 +70,7 @@ function sendWichtelMail($giver, $receiver) {
     $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
     $headers .= "From: Musikwichteln <andi@grasserisen.de>" . "\r\n";
 
-    @mail($giver['email'], "sonnenbrandi Musikwichteln 2025", $htmlMail, $headers);
+    @mail($giver['email'], "sonnenbrandi Musikwichteln 2026", $htmlMail, $headers);
 }
 
 // E-Mail an alle Teilnehmer senden

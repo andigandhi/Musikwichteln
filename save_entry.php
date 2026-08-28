@@ -1,5 +1,6 @@
 <?php
 $dataFile = 'output-data/data.json';
+require_once __DIR__ . '/email-style.php';
 
 function detectEmbed($song) {
     if (strpos($song, 'open.spotify.com') !== false) {
@@ -18,7 +19,7 @@ function detectEmbed($song) {
             $id = explode('?', $id)[0];
         }
         $id = htmlspecialchars($id, ENT_QUOTES, 'UTF-8');
-        return '<iframe width="100%" height="320" src="https://www.youtube.com/embed/' . $id . '" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+        return '<iframe width="560" height="315" src="https://www.youtube.com/embed/' . $id . '" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     }
 
     return null;
@@ -91,26 +92,19 @@ fflush($fp);
 flock($fp, LOCK_UN);
 fclose($fp);
 
-// HTML-E-Mail mit neobrutalistischem Weihnachtstil
+// HTML-E-Mail mit zentralem CSS
 $htmlMail = "
 <!DOCTYPE html>
 <html lang='de'>
 <head>
 <meta charset='UTF-8'>
-<style>
-:root {--brut-red: #e50914;--brut-green: #00a86b;--brut-yellow: #f9dc5c;--brut-bg: #000055;--brut-warm: #996600;--brut-black: #000;}
-body {background: var(--brut-bg);font-family: 'Space Grotesk', sans-serif;color: var(--brut-bg);margin: 0;padding: 0;}
-.wrapper {max-width: 600px;margin: 3rem auto;padding: 2rem;border: 4px solid #000;background: #fff;box-shadow: 8px 8px 0 #000;}
-h1 {font-size: 2.5rem;font-weight: 800;letter-spacing: 1px;background: var(--brut-bg);color: var(--brut-warm);display: inline-block;padding: 0.5rem 1rem;border: 4px solid var(--brut-warm);box-shadow: 6px 6px 0 var(--brut-black);text-transform: uppercase;}
-p {font-weight: 500;font-size: 1.1rem;margin: 0;}
-.song {margin-top: 2rem;margin-bottom: 2rem;padding: 1rem;border: 3px solid #000;background: #e8ffce;box-shadow: 4px 4px 0 #000;}
-</style>
+<style>{$EMAIL_CSS}</style>
 </head>
 <body>
 <div class='wrapper'>
-    <h1>Musikwichteln 2025</h1>
+    <h1>Musikwichteln 2026</h1>
     <p>Servus,</p>
-    <p>Danke, dass du beim Musikwichteln 2025 teilnimmst! Hier ist dein eingetragener Song:</p>
+    <p>Danke, dass du beim Musikwichteln 2026 teilnimmst! Hier ist dein eingetragener Song:</p>
     <div class='song'>
         <strong>Song:</strong> {$songEscaped}<br>
         <strong>Nachricht:</strong> {$messageEscaped}
