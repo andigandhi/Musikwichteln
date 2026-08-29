@@ -121,7 +121,7 @@ $headers .= "Content-type:text/html;charset=UTF-8" . "\r\n";
 $headers .= "From: Musikwichteln <no-reply@grasserisen.de>" . "\r\n";
 
 // E-Mail senden
-@mail($email, "🎄 Dein Musikwichtel-Eintrag", $htmlMail, $headers);
+// @mail($email, "Dein Musikwichtel-Eintrag", $htmlMail, $headers);
 
 echo "<p>Danke! Dein Song wurde gespeichert und eine Bestätigungsmail an {$email} gesendet.</p>";
 if ($newEntry['embed']) {

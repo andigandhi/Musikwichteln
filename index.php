@@ -3,36 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <title>sonnenbrandi Musikwichteln 2026</title>
+    <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.18/dist/98.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <main class="wrapper">
-        <header>
-            <h1>sonnenbrandi MUSIKWICHTELN 2026</h1>
-            <p>Teile deinen Song des Jahres</p>
-        </header>
+<body style="background: #c0c0c0; padding: 2rem; font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;">
 
+    <div style="max-width: 600px; margin: 2rem auto;">
+        <img src="logo.png" alt="Musikwichteln Logo" style="display: block; margin: 0 auto 1rem auto; width: 100%;">
 
-        <form id="musicForm" class="brut-form">
-            <label for="song">Song suchen oder Link einfügen</label>
-            <div class="search-container">
-                <input type="text" id="song" name="song" required autocomplete="off" style="width: 100%">
-                <div id="searchResults" class="search-results"></div>
-            </div>
-            <p class="search-hint">Tippe einen Songtitel für Vorschläge, oder füge direkt einen Link ein.</p>
-            <div id="preview" class="preview" style="display: none;"></div>
+            <form id="musicForm">
+                <div class="field-row-stretch">
+                    <label for="song">Song suchen oder Link einfügen</label>
+                </div>
+                <div class="field-row-stretch search-container">
+                    <input type="text" id="song" name="song" required autocomplete="off" style="width: 100%">
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+                <div class="field-row-stretch">
+                    <small>Tippe einen Songtitel für Vorschläge, oder füge direkt einen Link ein.</small>
+                </div>
 
-            <label for="message">Persönliche Nachricht</label>
-            <textarea id="message" name="message" rows="4"></textarea>
+                <div id="preview" class="sunken-panel" style="display: none; margin-top: 8px;"></div>
 
-            <label for="email">Deine E-Mail (nur für den Versand deines Wichtel-Geschenks)</label>
-            <input type="email" id="email" name="email" required>
+                <fieldset>
+                    <legend>Persönliche Nachricht (optional)</legend>
+                    <div class="field-row-stretch">
+                        <textarea id="message" name="message" rows="4" style="width: 100%"></textarea>
+                    </div>
+                </fieldset>
 
-            <button type="submit" class="btn-primary">Abschicken</button>
-        </form>
+                <div class="field-row-stretch">
+                    <label for="email">Deine E-Mail (damit du dein Wichtel-Geschenk bekommst)</label>
+                    <input type="email" id="email" name="email" required style="width: 100%">
+                </div>
 
-        <div id="response" class="response" style="display: none;"></div>
-    </main>
+                <div class="field-row" style="justify-content: flex-end; margin-top: 12px;">
+                    <button type="submit" class="btn-primary">Abschicken</button>
+                </div>
+            </form>
+
+            <div id="response" class="sunken-panel" style="display: none; margin-top: 12px; padding: 8px;"></div>
+    </div>
 
     <script>
     const songInput = document.getElementById('song');
@@ -128,11 +139,24 @@
                     <div class="track-preview-info">
                         <div class="track-preview-title">${escapeHtml(title)}</div>
                         ${artist ? `<div class="track-preview-artist">${escapeHtml(artist)}</div>` : ''}
-                        ${previewUrl ? `<audio controls style="width:100%;margin-top:0.5rem"><source src="${previewUrl}" type="audio/mp4">Dein Browser unterstützt keine Audio-Wiedergabe.</audio>` : ''}
+                        ${previewUrl ? `
+                            <div class="audio-player">
+                                <button type="button" class="audio-play-btn" data-src="${previewUrl}">▶</button>
+                                <div class="audio-progress">
+                                    <div class="audio-progress-bar"></div>
+                                </div>
+                                <span class="audio-time">0:00</span>
+                            </div>
+                        ` : ''}
                     </div>
                 </div>
             `;
             preview.style.display = 'block';
+
+            // Audio-Player initialisieren
+            if (previewUrl) {
+                initAudioPlayer(preview.querySelector('.audio-player'));
+            }
         }
 
         searchResults.classList.remove('visible');
@@ -169,6 +193,54 @@
 
     function escapeHtml(s) {
         return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function initAudioPlayer(player) {
+        const btn = player.querySelector('.audio-play-btn');
+        const progressBar = player.querySelector('.audio-progress-bar');
+        const progressContainer = player.querySelector('.audio-progress');
+        const timeDisplay = player.querySelector('.audio-time');
+
+        const audio = new Audio(btn.dataset.src);
+        let isPlaying = false;
+
+        function formatTime(s) {
+            const m = Math.floor(s / 60);
+            const sec = Math.floor(s % 60);
+            return m + ':' + (sec < 10 ? '0' : '') + sec;
+        }
+
+        btn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                btn.textContent = '▶';
+            } else {
+                audio.play();
+                btn.textContent = '❚❚';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                progressBar.style.width = (audio.currentTime / audio.duration * 100) + '%';
+                timeDisplay.textContent = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            isPlaying = false;
+            btn.textContent = '▶';
+            progressBar.style.width = '0%';
+        });
+
+        progressContainer.addEventListener('click', (e) => {
+            if (audio.duration) {
+                const rect = progressContainer.getBoundingClientRect();
+                const ratio = (e.clientX - rect.left) / rect.width;
+                audio.currentTime = ratio * audio.duration;
+            }
+        });
     }
 
     // Suchergebnisse ausblenden bei Klick außerhalb
