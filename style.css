@@ -1,5 +1,42 @@
 /* Custom Styles — Ergänzungen zu 98.css */
 
+/* Basis-Layout (vorher inline im HTML) */
+.win98-body {
+    background: #c0c0c0;
+    padding: 2rem;
+    font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+
+.page {
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.logo {
+    display: block;
+    margin: 0 auto 1rem auto;
+    width: 100%;
+}
+
+/* Eingaben füllen die Zeile (ersetzt inline width:100%) */
+.field-row-stretch input[type="text"],
+.field-row-stretch input[type="email"],
+.field-row-stretch textarea {
+    width: 100%;
+}
+
+/* Eingebettete Player (gespeicherte Embeds sind z. T. fix 560px breit) */
+iframe {
+    max-width: 100%;
+}
+
+/* Lange URLs / E-Mails sollen nicht über den Rand laufen */
+fieldset p,
+.sunken-panel {
+    overflow-wrap: anywhere;
+}
+
 /* Größere Schrift für Desktop */
 body {
     font-size: 16px;
@@ -74,13 +111,16 @@ fieldset {
     border-bottom: none;
 }
 
-.search-result:hover {
-    background: #000080;
-    color: #fff;
-}
+/* Hover nur auf Geräten mit Maus (sonst "klebt" der Auswahl-Zustand nach dem Tippen) */
+@media (hover: hover) {
+    .search-result:hover {
+        background: #000080;
+        color: #fff;
+    }
 
-.search-result:hover .search-result-artist {
-    color: #c0c0ff;
+    .search-result:hover .search-result-artist {
+        color: #c0c0ff;
+    }
 }
 
 .search-result img {
@@ -108,6 +148,15 @@ fieldset {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.search-result:active,
+.search-result:active .search-result-artist {
+    color: #fff;
+}
+
+.search-result:active {
+    background: #000080;
 }
 
 .search-loading {
@@ -196,4 +245,56 @@ fieldset {
     flex-shrink: 0;
     min-width: 90px;
     text-align: right;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    .win98-body {
+        padding: 12px;
+    }
+
+    .page {
+        margin: 1rem auto;
+    }
+
+    .logo {
+        margin-bottom: 0.75rem;
+    }
+
+    /* iOS zoomt die ganze Seite, wenn ein Feld < 16px Schrift hat — verhindern */
+    input,
+    textarea,
+    button,
+    select {
+        font-size: 16px !important;
+    }
+
+    /* Größere Touch-Ziele */
+    .search-result {
+        padding: 10px 6px;
+    }
+
+    .search-result img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .audio-play-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .audio-time {
+        min-width: 0;
+    }
+
+    .track-preview-artwork {
+        width: 72px;
+        height: 72px;
+    }
+
+    /* Dropdown an kleine Bildschirmhöhen anpassen */
+    .search-results {
+        max-height: 60vh;
+    }
 }

@@ -2,21 +2,22 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>sonnenbrandi Musikwichteln 2026</title>
     <link rel="stylesheet" href="https://unpkg.com/98.css@0.1.18/dist/98.css">
     <link rel="stylesheet" href="style.css">
 </head>
-<body style="background: #c0c0c0; padding: 2rem; font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;">
+<body class="win98-body">
 
-    <div style="max-width: 600px; margin: 2rem auto;">
-        <img src="logo.png" alt="Musikwichteln Logo" style="display: block; margin: 0 auto 1rem auto; width: 100%;">
+    <div class="page">
+        <img src="logo.png" alt="Musikwichteln Logo" class="logo">
 
             <form id="musicForm">
                 <div class="field-row-stretch">
                     <label for="song">Song suchen oder Link einfügen</label>
                 </div>
                 <div class="field-row-stretch search-container">
-                    <input type="text" id="song" name="song" required autocomplete="off" style="width: 100%">
+                    <input type="text" id="song" name="song" required autocomplete="off">
                     <div id="searchResults" class="search-results"></div>
                 </div>
                 <div class="field-row-stretch">
@@ -28,13 +29,13 @@
                 <fieldset>
                     <legend>Persönliche Nachricht (optional)</legend>
                     <div class="field-row-stretch">
-                        <textarea id="message" name="message" rows="4" style="width: 100%"></textarea>
+                        <textarea id="message" name="message" rows="4"></textarea>
                     </div>
                 </fieldset>
 
                 <div class="field-row-stretch">
                     <label for="email">Deine E-Mail (damit du dein Wichtel-Geschenk bekommst)</label>
-                    <input type="email" id="email" name="email" required style="width: 100%">
+                    <input type="email" id="email" name="email" required>
                 </div>
 
                 <div class="field-row" style="justify-content: flex-end; margin-top: 12px;">
@@ -166,7 +167,12 @@
         preview.innerHTML = '';
 
         if (value.includes("open.spotify.com")) {
-            const id = value.split("track/")[1].split("?")[0];
+            const trackPart = value.split("track/")[1];
+            const id = trackPart ? trackPart.split("?")[0] : "";
+            if (!id) {
+                preview.style.display = 'none';
+                return;
+            }
             preview.innerHTML = `
                 <iframe src="https://open.spotify.com/embed/track/${id}?utm_source=generator"
                         width="100%" height="80" frameBorder="0"
@@ -177,6 +183,10 @@
             let id = "";
             if (value.includes("watch?v=")) id = value.split("v=")[1].split("&")[0];
             else if (value.includes("youtu.be/")) id = value.split("youtu.be/")[1].split("?")[0];
+            if (!id) {
+                preview.style.display = 'none';
+                return;
+            }
             preview.innerHTML = `
                 <iframe width="100%" height="315"
                         src="https://www.youtube.com/embed/${id}"
